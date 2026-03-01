@@ -88,6 +88,48 @@ curl -X POST http://localhost:8080/api/v1/applications \
   }'
 ```
 
+## 🧪 测试
+
+### 快速测试
+```bash
+# 一键运行集成测试
+make test-integration
+```
+
+### 手动测试步骤
+```bash
+# 1. 启动服务
+make dev
+
+# 2. 初始化数据库
+make db-init
+
+# 3. 运行测试脚本
+./scripts/test-customer-service.sh
+```
+
+### 使用 Postman
+1. 导入 `docs/testing/postman-collection.json`
+2. 设置环境变量 `baseUrl = http://localhost:8081`
+3. 按顺序运行请求
+
+### 单接口测试
+```bash
+# 健康检查
+curl http://localhost:8081/health
+
+# 创建客户
+curl -X POST http://localhost:8081/api/v1/customers \
+  -H "Content-Type: application/json" \
+  -d '{"name":"张三","id_type":"ID_CARD","id_number":"110101199001011234","mobile":"13900139000"}'
+
+# 查询客户
+curl http://localhost:8081/api/v1/customers/CUST202403010001
+
+# 查询列表
+curl "http://localhost:8081/api/v1/customers?page=1&size=10"
+```
+
 ## 📁 项目结构
 
 ```

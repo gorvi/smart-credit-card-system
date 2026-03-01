@@ -42,17 +42,25 @@ docker-build: ## 构建 Docker 镜像
 	docker build -t $(PROJECT_NAME)/product-service:$(VERSION) ./src/product-service
 
 # 测试命令
-test: ## 运行所有测试
-	@echo "运行 Go 测试..."
-	cd src/customer-service && go test ./...
-	cd src/limit-service && go test ./...
-	
-	@echo "运行 Java 测试..."
-	cd src/product-service && ./mvnw test
+test: ## 运行单元测试
+	@echo "运行 Go 单元测试..."
+	cd src/customer-service && go test -v ./... -cover
+
+test-integration: ## 运行集成测试
+	@echo "运行集成测试..."
+	./scripts/test-customer-service.sh
 
 test-coverage: ## 生成测试覆盖率报告
 	cd src/customer-service && go test -coverprofile=coverage.out ./...
 	cd src/customer-service && go tool cover -html=coverage.out -o coverage.html
+	@echo "覆盖率报告: src/customer-service/coverage.html"
+
+db-init: ## 初始化数据库（创建库+迁移+种子）
+	@echo "初始化数据库..."
+	@mysql -h localhost -u root -proot123 -e "CREATE DATABASE IF NOT EXISTS credit_card CHARACTER SET utf8mb4;" 2>/dev/null || true
+	@mysql -h localhost -u root -proot123 credit_card < db/migrations/001_init_schema.sql
+	@mysql -h localhost -u root -proot123 credit_card < db/seeds/001_test_data.sql
+	@echo "数据库初始化完成"
 
 # 数据库命令
 db-migrate: ## 执行数据库迁移

@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "智能信用卡系统 API 测试",
+    "description": "客户中心服务 API 测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "健康检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "就绪检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/ready",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["ready"]
+        }
+      }
+    },
+    {
+      "name": "创建客户",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"测试用户\",\n  \"id_type\": \"ID_CARD\",\n  \"id_number\": \"110101199001011234\",\n  \"mobile\": \"13900139000\",\n  \"email\": \"test@example.com\",\n  \"occupation\": \"ENGINEER\",\n  \"annual_income\": 500000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/v1/customers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "customers"]
+        }
+      }
+    },
+    {
+      "name": "查询客户",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/customers/{{customer_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "customers", "{{customer_id}}"]
+        }
+      }
+    },
+    {
+      "name": "更新客户",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"updated@example.com\",\n  \"annual_income\": 600000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/v1/customers/{{customer_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "customers", "{{customer_id}}"]
+        }
+      }
+    },
+    {
+      "name": "删除客户",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/customers/{{customer_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "customers", "{{customer_id}}"]
+        }
+      }
+    },
+    {
+      "name": "查询客户列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/customers?page=1&size=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "customers"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "按状态筛选",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/customers?status=ACTIVE",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "customers"],
+          "query": [
+            {
+              "key": "status",
+              "value": "ACTIVE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "按手机号搜索",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/customers?mobile=138",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "customers"],
+          "query": [
+            {
+              "key": "mobile",
+              "value": "138"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "customer_id",
+      "value": "CUST202403010001",
+      "type": "string"
+    }
+  ]
+}
