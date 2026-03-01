@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+    
+    - name: Login to Docker Hub
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+    
+    - name: Extract version
+      id: get_version
+      run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+    
+    - name: Build and push images
+      run: |
+        VERSION=${{ steps.get_version.outputs.VERSION }}
+        
+        # Build and push each service
+        for service in gateway customer-service product-service; do
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/credit-card-$service:$VERSION ./src/$service
+          docker push ${{ secrets.DOCKER_USERNAME }}/credit-card-$service:$VERSION
+          docker tag ${{ secrets.DOCKER_USERNAME }}/credit-card-$service:$VERSION ${{ secrets.DOCKER_USERNAME }}/credit-card-$service:latest
+          docker push ${{ secrets.DOCKER_USERNAME }}/credit-card-$service:latest
+        done
+    
+    - name: Create Release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: Release ${{ github.ref }}
+        draft: false
+        prerelease: false

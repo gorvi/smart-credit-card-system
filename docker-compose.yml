@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+  # 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: credit-card-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: credit_card
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - credit-card-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: credit-card-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - credit-card-network
+
+  # 消息队列
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: credit-card-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+    depends_on:
+      - zookeeper
+    networks:
+      - credit-card-network
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: credit-card-zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    networks:
+      - credit-card-network
+
+  # 业务服务（示例）
+  gateway:
+    build:
+      context: ./src/gateway
+      dockerfile: Dockerfile
+    container_name: credit-card-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - credit-card-network
+
+  customer-service:
+    build:
+      context: ./src/customer-service
+      dockerfile: Dockerfile
+    container_name: credit-card-customer
+    ports:
+      - "8081:8081"
+    environment:
+      - DB_HOST=mysql
+      - REDIS_HOST=redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - credit-card-network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  credit-card-network:
+    driver: bridge
