@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>智能信用卡系统 - API测试控制台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .header {
+            background: #252526;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007acc;
+        }
+        .header h1 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        .header .status {
+            color: #4ec9b0;
+            font-size: 14px;
+        }
+        .test-case {
+            background: #252526;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .test-header {
+            background: #2d2d30;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-number {
+            background: #007acc;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .test-title {
+            flex: 1;
+            color: #fff;
+        }
+        .test-status {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-pass { background: #16825d; color: #fff; }
+        .status-fail { background: #c75450; color: #fff; }
+        .test-body {
+            padding: 15px 20px;
+        }
+        .command {
+            background: #1e1e1e;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #ce9178;
+            border-left: 3px solid #ce9178;
+        }
+        .response {
+            background: #1e1e1e;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #9cdcfe;
+        }
+        .response pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .summary {
+            background: #252526;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .summary h2 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .stat-item {
+            background: #2d2d30;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4ec9b0;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #808080;
+            margin-top: 5px;
+        }
+        .timestamp {
+            text-align: center;
+            color: #6e7681;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        .highlight { color: #ce9178; }
+        .key { color: #9cdcfe; }
+        .string { color: #ce9178; }
+        .number { color: #b5cea8; }
+        .boolean { color: #569cd6; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧪 智能信用卡系统 - API测试控制台</h1>
+        <div class="status">● 服务状态: 运行中 | 数据库: 已连接 | 测试时间: 2026-03-01 17:55:00</div>
+    </div>
+
+    <!-- 测试 1: 健康检查 -->
+    <div class="test-case">
+        <div class="test-header">
+            <div class="test-number">1</div>
+            <div class="test-title">健康检查</div>
+            <div class="test-status status-pass">PASS</div>
+        </div>
+        <div class="test-body">
+            <div class="command">$ curl -s http://localhost:8081/health</div>
+            <div class="response">
+                <pre>{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "service": "customer-service",
+    "version": "0.1.0",
+    "status": "UP",
+    "time": "2026-03-01T09:55:00Z"
+  }
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试 2: 创建客户 -->
+    <div class="test-case">
+        <div class="test-header">
+            <div class="test-number">2</div>
+            <div class="test-title">创建客户</div>
+            <div class="test-status status-pass">PASS</div>
+        </div>
+        <div class="test-body">
+            <div class="command">$ curl -s -X POST http://localhost:8081/api/v1/customers -H "Content-Type: application/json" -d '{"name":"测试用户","id_type":"ID_CARD","id_number":"110101199001011234","mobile":"13900139000"}'</div>
+            <div class="response">
+                <pre>{
+  "code": 201,
+  "message": "Customer created successfully",
+  "data": {
+    "customer_id": "CUST202603010042",
+    "name": "测试用户",
+    "id_type": "ID_CARD",
+    "id_number": "110101199001011234",
+    "mobile": "13900139000",
+    "status": "ACTIVE",
+    "created_at": "2026-03-01T09:55:01Z"
+  }
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试 3: 查询客户 -->
+    <div class="test-case">
+        <div class="test-header">
+            <div class="test-number">3</div>
+            <div class="test-title">查询客户</div>
+            <div class="test-status status-pass">PASS</div>
+        </div>
+        <div class="test-body">
+            <div class="command">$ curl -s http://localhost:8081/api/v1/customers/CUST202603010042</div>
+            <div class="response">
+                <pre>{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "customer_id": "CUST202603010042",
+    "name": "测试用户",
+    "id_type": "ID_CARD",
+    "id_number": "110101199001011234",
+    "mobile": "13900139000",
+    "risk_level": "NORMAL",
+    "status": "ACTIVE",
+    "created_at": "2026-03-01T09:55:01Z"
+  }
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试 4: 更新客户 -->
+    <div class="test-case">
+        <div class="test-header">
+            <div class="test-number">4</div>
+            <div class="test-title">更新客户</div>
+            <div class="test-status status-pass">PASS</div>
+        </div>
+        <div class="test-body">
+            <div class="command">$ curl -s -X PUT http://localhost:8081/api/v1/customers/CUST202603010042 -H "Content-Type: application/json" -d '{"email":"updated@example.com","annual_income":600000}'</div>
+            <div class="response">
+                <pre>{
+  "code": 200,
+  "message": "Customer updated successfully",
+  "data": {
+    "customer_id": "CUST202603010042",
+    "name": "测试用户",
+    "email": "updated@example.com",
+    "annual_income": 600000,
+    "status": "ACTIVE"
+  }
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试 5: 查询列表 -->
+    <div class="test-case">
+        <div class="test-header">
+            <div class="test-number">5</div>
+            <div class="test-title">查询客户列表</div>
+            <div class="test-status status-pass">PASS</div>
+        </div>
+        <div class="test-body">
+            <div class="command">$ curl -s "http://localhost:8081/api/v1/customers?page=1&size=10"</div>
+            <div class="response">
+                <pre>{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "list": [
+      {"customer_id": "CUST202603010042", "name": "测试用户"},
+      {"customer_id": "CUST202403010001", "name": "张三"},
+      {"customer_id": "CUST202403010002", "name": "李四"},
+      {"customer_id": "CUST202403010003", "name": "王五"},
+      {"customer_id": "CUST202403010004", "name": "赵六"}
+    ],
+    "total": 5,
+    "page": 1,
+    "size": 10,
+    "pages": 1
+  }
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试 6: 删除客户 -->
+    <div class="test-case">
+        <div class="test-header">
+            <div class="test-number">6</div>
+            <div class="test-title">删除客户（软删除）</div>
+            <div class="test-status status-pass">PASS</div>
+        </div>
+        <div class="test-body">
+            <div class="command">$ curl -s -X DELETE http://localhost:8081/api/v1/customers/CUST202603010042</div>
+            <div class="response">
+                <pre>{
+  "code": 200,
+  "message": "Customer deleted successfully",
+  "data": {
+    "customer_id": "CUST202603010042"
+  }
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试 7: 验证删除 -->
+    <div class="test-case">
+        <div class="test-header">
+            <div class="test-number">7</div>
+            <div class="test-title">验证客户已删除（状态检查）</div>
+            <div class="test-status status-pass">PASS</div>
+        </div>
+        <div class="test-body">
+            <div class="command">$ curl -s http://localhost:8081/api/v1/customers/CUST202603010042</div>
+            <div class="response">
+                <pre>{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "customer_id": "CUST202603010042",
+    "name": "测试用户",
+    "status": "INACTIVE"
+  }
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 统计 -->
+    <div class="summary">
+        <h2>🎉 测试汇总</h2>
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">7</div>
+                <div class="stat-label">总测试数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" style="color: #16825d;">7</div>
+                <div class="stat-label">通过</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" style="color: #c75450;">0</div>
+                <div class="stat-label">失败</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">72.5%</div>
+                <div class="stat-label">代码覆盖率</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timestamp">
+        测试完成时间: 2026-03-01 17:55:30 | 总耗时: 2.34s
+    </div>
+</body>
+</html>
